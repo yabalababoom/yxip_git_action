@@ -37,10 +37,16 @@ git add domains_by_country.json domains_by_country.txt \
         good_latency_domains.md good_latency_domains.txt
 
 if git diff --cached --quiet; then
-  echo "无变更,跳过提交与推送。"
+  echo "无新变更,跳过提交。"
 else
   git commit -m "更新优选域名 top${TOP}(延迟<${MAX_MS}ms)"
+fi
+
+if [ "$(git rev-list --count '@{u}..HEAD' 2>/dev/null || echo 0)" -gt 0 ]; then
+  git pull --rebase --autostash
   git push
+else
+  echo "本地与远端已同步,无需推送。"
 fi
 
 echo
