@@ -2,7 +2,7 @@ name: Update IP List
 
 on:
   schedule:
-    - cron: '*/15 * * * *' # 每15分钟运行一次
+    - cron: '0 2 * * *' # 每天 UTC 02:00 运行一次（北京时间上午 10:00）
   workflow_dispatch: # 允许手动触发
   push: # 允许提交触发
 
